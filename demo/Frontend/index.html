@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Certificate Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">DC</div>
+        <div>
+            <h1>CertiVault</h1>
+            <p>Digital Certificate Management System</p>
+        </div>
+    </div>
+    <span class="status">● Certificate Portal</span>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <div>
+            <p class="eyebrow">CERTIFICATE ADMINISTRATION</p>
+            <h2>Manage Certificates<br><span>In One Place.</span></h2>
+            <p class="intro-copy">
+                Create, review and search student certificates.
+            </p>
+        </div>
+        <div class="intro-icon">✦</div>
+    </section>
+
+    <section class="stats">
+        <article class="stat-card">
+            <p>Total Certificates</p>
+            <strong id="totalCount">0</strong>
+            <span>Records available</span>
+        </article>
+
+        <article class="stat-card">
+            <p>Latest Certificate</p>
+            <strong id="latestDate">—</strong>
+            <span>Most recent issue date</span>
+        </article>
+    </section>
+
+    <section class="content-grid">
+
+        <!-- Certificate Form -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">NEW RECORD</p>
+                    <h3>Issue a Certificate</h3>
+                </div>
+            </div>
+
+            <form id="certificateForm">
+
+                <div class="field">
+                    <label>Certificate Number *</label>
+                    <input type="text" id="certificateNumber"
+                           placeholder="CERT004" required>
+                </div>
+
+                <div class="field">
+                    <label>Student Name *</label>
+                    <input type="text" id="studentName"
+                           placeholder="Enter student name" required>
+                </div>
+
+                <div class="field">
+                    <label>Course Name *</label>
+                    <input type="text" id="courseName"
+                           placeholder="Java Programming" required>
+                </div>
+
+                <div class="field">
+                    <label>Certificate Type</label>
+                    <input type="text" id="certificateType"
+                           placeholder="Course Completion">
+                </div>
+
+                <div class="two-columns">
+                    <div class="field">
+                        <label>Issue Date *</label>
+                        <input type="date" id="issueDate" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Grade</label>
+                        <input type="text" id="grade" placeholder="A+">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Issued By</label>
+                    <input type="text" id="issuedBy"
+                           placeholder="Institute Name">
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Save Certificate →
+                </button>
+
+                <p id="formMessage"></p>
+            </form>
+        </section>
+
+        <!-- Certificate Records -->
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">CERTIFICATE REGISTER</p>
+                    <h3>Issued Certificates</h3>
+                </div>
+
+                <button type="button" id="refreshButton"
+                        class="refresh-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="search-box">
+                <input type="search" id="searchInput"
+                       placeholder="Search certificates...">
+            </div>
+
+            <div id="loading">Loading certificates...</div>
+            <div id="errorBox" hidden></div>
+
+            <div class="table-wrap" id="tableWrap" hidden>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Certificate</th>
+                            <th>Student / Course</th>
+                            <th>Issue Date</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="certificateTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="noResults" hidden>
+                No certificates found.
+            </div>
+
+            <p class="api-note">
+                API: localhost:8081/api/certificates
+            </p>
+
+        </section>
+    </section>
+
+    <footer>
+        CertiVault | Digital Certificate Management System
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
